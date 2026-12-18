@@ -1,0 +1,57 @@
+# Asset Bundle for the orders job. The point of keeping this in the repo is
+# that dev and prod stop drifting apart -- the only difference between them
+# should be the catalog name and who gets the failure email.
+bundle:
+  name: orders-lakehouse
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for this environment
+  notify:
+    description: Email for job failures
+
+resources:
+  jobs:
+    orders_pipeline:
+      name: orders-medallion-${var.catalog}
+      tasks:
+        - task_key: bronze_to_gold
+          spark_python_task:
+            python_file: ./src/pipeline.py
+            parameters:
+              - --catalog
+              - ${var.catalog}
+              - --landing-path
+              - /Volumes/${var.catalog}/raw/orders
+          job_cluster_key: small
+          # One retry, not three. If a contract check failed, running it
+          # again twice more just delays the alert.
+          max_retries: 1
+      job_clusters:
+        - job_cluster_key: small
+          new_cluster:
+            spark_version: 15.4.x-scala2.12
+            node_type_id: Standard_DS3_v2
+            num_workers: 2
+            data_security_mode: SINGLE_USER
+            custom_tags:
+              domain: orders
+              owner: data-platform
+      schedule:
+        quartz_cron_expression: "0 15 * * * ?"
+        timezone_id: America/New_York
+      email_notifications:
+        on_failure:
+          - ${var.notify}
+      max_concurrent_runs: 1
+
+targets:
+  dev:
+    default: true
+    variables:
+      catalog: dev
+      notify: data-engineering@example.com
+  prod:
+    variables:
+      catalog: prod
+      notify: data-oncall@example.com
