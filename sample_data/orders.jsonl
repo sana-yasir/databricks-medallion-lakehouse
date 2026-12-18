@@ -1,0 +1,8 @@
+{"order_id": "o-1001", "customer_id": "c-88", "order_ts": "2026-11-02T14:03:00", "status": "delivered", "currency": "USD", "gross_amount": 129.00, "discount_amount": 10.00, "channel": "web"}
+{"order_id": "o-1002", "customer_id": "c-91", "order_ts": "2026-11-02T15:41:00", "status": "paid", "currency": "USD", "gross_amount": 58.50, "discount_amount": null, "channel": "web"}
+{"order_id": "o-1003", "customer_id": "c-88", "order_ts": "2026-11-02T18:12:00", "status": "cancelled", "currency": "USD", "gross_amount": 210.00, "discount_amount": 0, "channel": "mobile"}
+{"order_id": "o-1004", "customer_id": "c-104", "order_ts": "2026-11-03T09:27:00", "status": "SHIPPED", "currency": "cad", "gross_amount": 74.25, "discount_amount": 5.00, "channel": "Mobile"}
+{"order_id": "o-1005", "customer_id": "c-107", "order_ts": "2026-11-03T11:02:00", "status": "placed", "currency": "USD", "gross_amount": -19.99, "discount_amount": 0, "channel": "web"}
+{"order_id": "o-1006", "customer_id": null, "order_ts": "2026-11-03T12:50:00", "status": "paid", "currency": "USD", "gross_amount": 42.00, "discount_amount": 0, "channel": "web"}
+{"order_id": "o-1007", "customer_id": "c-112", "order_ts": "2026-11-03T16:33:00", "status": "on_hold", "currency": "USD", "gross_amount": 99.00, "discount_amount": 0, "channel": "partner"}
+{"order_id": "o-1008", "customer_id": "c-115", "order_ts": "2026-11-04T08:15:00", "status": "paid", "currency": "EUR", "gross_amount": 30.00, "discount_amount": 45.00, "channel": "web"}
