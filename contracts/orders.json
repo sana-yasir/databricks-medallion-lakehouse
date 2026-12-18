@@ -1,0 +1,67 @@
+{
+    "columns": {
+        "channel": {
+            "nullable": true,
+            "type": "string"
+        },
+        "currency": {
+            "allowed": [
+                "USD",
+                "CAD",
+                "EUR"
+            ],
+            "nullable": false,
+            "type": "string"
+        },
+        "customer_id": {
+            "nullable": false,
+            "type": "string"
+        },
+        "discount_amount": {
+            "min": 0,
+            "nullable": true,
+            "type": "decimal"
+        },
+        "gross_amount": {
+            "min": 0,
+            "nullable": false,
+            "type": "decimal"
+        },
+        "order_id": {
+            "nullable": false,
+            "type": "string"
+        },
+        "order_ts": {
+            "nullable": false,
+            "type": "timestamp"
+        },
+        "status": {
+            "allowed": [
+                "placed",
+                "paid",
+                "shipped",
+                "delivered",
+                "cancelled",
+                "refunded"
+            ],
+            "nullable": false,
+            "type": "string"
+        }
+    },
+    "dataset": "orders",
+    "freshness": {
+        "column": "order_ts",
+        "max_lag_hours": 6
+    },
+    "owner": "data-platform",
+    "primary_key": [
+        "order_id"
+    ],
+    "rules": [
+        {
+            "name": "discount_not_above_gross",
+            "sql": "coalesce(discount_amount, 0) <= gross_amount"
+        }
+    ],
+    "version": 3
+}
